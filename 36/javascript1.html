@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<h1></h1>
+	<input type="button" value="по-малко" id="lower">
+	<input type="button" value="по-голямо" id="higher">
+
+	<script>
+		const task1 = () => {
+			for (var i = 0; i <= 10; i++) {
+				console.log(i);
+			}
+		}
+
+		task1();
+
+		const task2 = () => {
+			let result = '';
+			for (var i = 10; i >= 0; i--) {
+				result = result + i + ' ';
+			}
+
+			console.log(result);
+		}
+
+		task2();
+
+		const task3 = () => {
+			let word1 = prompt('Enter first word:');
+			let word2 = prompt('Enter second word:');
+
+			if(word1.length > word2.length) {
+				console.log('думата '  + word1 + ' e по-дълга');
+			} else if (word1.length < word2.length) {
+				console.log(`думата ${word2} e по-дълга`);
+			} else {
+				console.log('равни са');
+			}
+		}
+
+		// task3();
+
+		const task4 = () => {
+			let password = prompt('Enter password:');
+			
+			if(password.length < 8) {
+				console.log('Внимание! Паролата е твърде къса');
+			} else if (password.length >= 8 && password.length <= 12 ) {
+				console.log(`Паролата е с приемлива дължина`);
+			} else {
+				console.log('Дълга парола');
+			}
+		}
+
+		// task4();
+
+		const task5 = () => {
+			const price = 17.98;
+			let tickets = prompt('Enter ticket count:');
+			let sum = tickets * price;
+
+			// console.log((sum > 50 ? sum * 0.9 : sum).toFixed(2));
+			if(sum > 50) {
+				console.log((sum * 0.9).toFixed(2));
+			} else {
+				console.log(sum.toFixed(2));
+			}
+		}
+
+		// task5();
+
+		const task6 = () => {
+			let n = prompt("number:");
+			// for(let i = 0; i < n.length; i++){
+			// 	console.log(n[i]);
+			// }
+
+			let temp = 0;
+			while(n > 0){
+				temp = n % 10;
+				n = parseInt(n / 10);
+				console.log(temp);
+			}
+		}
+
+		// task6();
+
+		let task7 = () => {
+			let n = prompt("number:");
+			for (let i = 1; i <= n; i = i * 2) {
+				console.log(i);
+			}
+		}	
+
+		// task7();
+
+		let task8 = () => {
+			let n = prompt("numbers:"); // tekst
+			n = n.split(', '); // split preobrazuva na masiv
+			let sum = 0;
+			for (let i = 0; i < n.length; i++) {
+				sum = sum + parseInt(n[i]);
+			}
+			console.log(sum);
+
+			// let arr = [5, 10, 50, 23, -7];
+			// console.log(arr.join('*'));
+		}	
+
+		// task8();
+
+		const task9 = () => {
+			let arr = [10, 20, 30, 25, 1, 7, 8, 16, 13];
+			let n = Number.parseInt(prompt('enter number'));
+			if(arr.indexOf(n) > -1){
+				console.log('позиция: '+ arr.indexOf(n));
+			} else {
+				console.log('числото ' + n + ' не се среща');
+			}
+		}
+
+		// task9();
+
+		const task10 = () => {
+			let arr = [10, 20, 30, 25, 1, 7, 8, 16, 13];
+			let n = Number.parseInt(prompt('enter number'));
+			let result = [];
+			result = arr.filter(item => { return item > parseInt(n); });
+			console.log(result.join(', '));
+			// console.log(result)
+		
+			// let newRes = arr.reduce((sum, item) => {
+			// 	return sum+=item;
+			// }, 0);
+			// console.log(newRes);
+			
+			// arr = arr.map(item => { return item - 5; });
+			// console.log(arr.join(', '));
+		}
+
+		// task10();
+
+		const task11 = () => {
+			let arr = [10, 20, 30, 25, 1, 7, 8, 16, 13];
+			let n = Number.parseInt(prompt('enter number'));
+			for (var i = 0; i < n; i++) {
+				arr.pop(); // maha ot kraq na masiva, metod arr.push(item) dobavq v kraq na masiva
+			}
+		}
+
+		// task11();
+
+		const task12 = () => {
+			let input = prompt("Tree height, Climbing speed, Sliding down:").split(' ');
+			const distance = parseInt(input[0]);
+			const speedUp = parseInt(input[1]);
+			const speedDown = parseInt(input[2]);
+			let days = 1;
+			let distanceClimbed = speedUp; // kolko se e izkachil do momenta
+			while(distance > distanceClimbed) {
+				distanceClimbed = distanceClimbed - speedDown; // prez noshta
+				distanceClimbed = distanceClimbed + speedUp; // nov den i se kateri obratno nagore
+				days++;
+			}
+
+			console.log(days);
+
+		}
+
+		// task12();
+
+		const task13 = () => {
+			let min = 1;
+			let max = 1000;
+			let rnd = Math.floor(Math.random()*(max - min + 1) + min);
+			// math.random -> [0, 1)
+			// -> 0, 0.0005, 0.2, 0.87..... 0.99999999999999999999999
+			// math.random() * 5 -> 0, 0.0025, 1, 4.35, 4.99999999999999999999995
+			document.querySelector('h1').innerText = rnd;
+
+			document.querySelector('#lower').addEventListener('click', (e) => {
+				max = rnd - 1;
+				rnd = Math.floor(Math.random()*(max - min + 1) + min);
+				document.querySelector('h1').innerText = rnd;
+			});
+			document.querySelector('#higher').addEventListener('click', (e) => {
+				min = rnd + 1;
+				rnd = Math.floor(Math.random()*(max - min + 1) + min);
+				document.querySelector('h1').innerText = rnd;
+			});
+		}
+
+		task13();
+	</script>
+</body>
+</html>
