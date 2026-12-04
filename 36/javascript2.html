@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            margin:12px 16px;
+            color:white;
+        }
+        .nav{
+            padding:10px;
+        }
+        .page{
+            background-color: cadetblue;
+            width: 420px;
+        }
+ 
+        .page-2 {
+            background:royalblue;
+            width: 600px;
+        }
+        ul{
+            display: flex;
+            flex-direction: row;
+            list-style-type: none;
+            vertical-align: top;
+            margin:10px 0px;
+            padding:0px;
+        }
+        ul>li{ 
+            width:25%;
+            margin:0 8px;
+        }
+        .nav a{
+            text-decoration: none;
+            color: crimson;
+            display: inline-block;
+            border: 5px solid black;
+            background-color: cornsilk;
+            padding: 5px;
+        }
+        a:hover {
+            background-color: crimson;
+            color: cornsilk;
+        }
+        .columns{
+           display: flex;
+           flex-direction: row;
+        }
+        .lcol, .rcol{
+            background-color: whitesmoke;
+            padding: 10px;
+            margin:0 8px;
+            width: 50%;
+        }
+        
+        .title{
+            margin: 12px 0px 12px 0px;
+            text-align: center;
+        }
+        .profile{
+            background-color: whitesmoke;
+            padding: 10px 90px 10px 10px;
+            display: inline-block;
+            margin: 20px 10px 20px 12px;
+        }
+        .p{
+            padding-bottom:12px;
+        }
+        .rounded { 
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <ul>
+                <li><a href="https://ue-varna.bg">Link 1</a></li>
+                <li><a href="">Link 2</a></li>
+                <li><a href="">Link 3</a></li>
+                <li><a href="">Link 4</a></li>
+                <li><a href="">Link 5</a></li>
+            </ul>
+        </div>
+        <div class="columns">
+            <!-- ala bala -->
+            <div class="lcol">
+                <div class="title">This is left column</div>
+                <div><img class="img" src="http://placehold.it/150x150" alt=""></div>
+            </div>
+            <div class="rcol">
+                <div class="title">This is right column</div>
+                <div><img class="img" src="http://placehold.it/150x150" alt=""></div>
+            </div>
+        </div>
+        <div class="p">
+            <div class="profile">
+                Вашето име, специаност, факултетен номер
+            </div>
+            <p>Lorem ipsum, dolor sit amet, consectetur adipisicing elit. Minima aut error corporis magnam perferendis ratione, quibusdam vel rerum soluta, vero maiores accusantium optio, minus numquam sequi iusto repudiandae incidunt, ad! </p>
+            <p>Lorem ipsum, dolor sit amet, consectetur adipisicing elit. Minima aut error corporis magnam perferendis ratione, quibusdam vel rerum soluta, vero maiores accusantium optio, minus numquam sequi iusto repudiandae incidunt, ad! </p>
+            <p>Lorem ipsum, dolor sit amet, consectetur adipisicing elit. Minima aut error corporis magnam perferendis ratione, quibusdam vel rerum soluta, vero maiores accusantium optio, minus numquam sequi iusto repudiandae incidunt, ad! </p>
+            <p>Lorem ipsum, dolor sit amet, consectetur adipisicing elit. Minima aut error corporis magnam perferendis ratione, quibusdam vel rerum soluta, vero maiores accusantium optio, minus numquam sequi iusto repudiandae incidunt, ad! </p>
+        </div>
+    </div>
+
+    <script>
+        const links = document.querySelectorAll('a');
+        links.forEach(item => {
+            console.log(item.href);
+            console.log(item.innerText);
+        });
+
+        const titles = document.querySelectorAll('.title');
+        titles.forEach(item => {
+            console.log(item.innerText);
+        });
+
+        const paragraphs = document.querySelectorAll('p');
+        paragraphs.forEach(item => {
+            item.innerText = 'НОВ ПАРАГРАФ!';
+        });
+
+        const images = document.querySelectorAll('img');
+        images.forEach(item => {
+            console.log(item.src);
+            item.src = 'https://placehold.co/150x150';
+        });
+
+        const columns = document.querySelector('.columns');
+        // console.log(columns.children);
+        for (var i = 0; i < columns.children.length; i++) {
+            console.log(columns.children[i].className);
+        }
+
+        [...columns.children].forEach(item => {
+            console.log(item.className);
+            item.style.background = 'gold';
+        });
+
+        // console.log(columns.childNodes);
+        document.querySelector('div.page').classList.add('page-2');
+        document.querySelector('div.page').classList.remove('page');
+
+        images.forEach(item => {
+            item.style.border = 'solid 3px black';
+        });
+
+        images[0].addEventListener('mouseenter', (evt) => {
+            // console.log(evt);
+            evt.target.style.border = 'solid 5px green';
+        });
+        images[0].addEventListener('mouseleave', (evt) => {
+            // console.log(evt);
+            evt.target.style.border = 'unset';
+        });
+        images[1].addEventListener('mouseenter', (evt) => {
+            // console.log(evt);
+            evt.target.style.border = 'solid 15px red';
+        });
+        images[1].addEventListener('mouseleave', (evt) => {
+            // console.log(evt);
+            evt.target.style.border = 'unset';
+        });
+
+        links.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.body.style.background = '#' + Math.floor(Math.random()*255*255*255).toString(16).padStart(6, '0');
+            });
+        });
+
+        // paragraphs[0].style.dispay = 'none';
+        // paragraphs[paragraphs.length - 1].style.display = 'none';
+
+        const all = document.querySelectorAll('*');
+        all.forEach(item => {
+            item.addEventListener('mouseenter', (e) => {
+                e.target.classList.add('rounded')
+            });
+            item.addEventListener('mouseleave', (e) => {
+                e.target.classList.remove('rounded')
+            });
+
+            // item.addEventListener('mouseover', (e) => {
+            //     e.target.classList.add('rounded')
+            // });
+
+            // item.addEventListener('mouseout', (e) => {
+            //     e.target.classList.remove('rounded')
+            // });
+        });
+
+        const arr = [5, 10, 20, 35];
+        paragraphs.forEach((item, index) => {
+            item.innerText = item.innerText + ' ' + arr[index];
+        });
+
+        const btn = document.createElement('input');
+        btn.setAttribute('type', 'button');
+        btn.value = 'Font Size +2';
+        document.body.append(btn);
+        // const newAll = document.querySelectorAll('*');
+        // console.log(newAll);
+        btn.addEventListener('click', (e) => {
+            // all.forEach(item => {
+                all[0].style.fontSize = parseInt(getComputedStyle(all[0]).fontSize) + 2 + 'px';
+            // });
+        });
+        // 16px + 2px
+        // parseInt(16px) -> 16 + 2 + 'px'
+    </script>
+</body>
+</html>

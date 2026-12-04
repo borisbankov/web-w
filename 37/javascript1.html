@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<h1></h1>
+	<input type="button" id="higher"  value="По-голямо">
+	<input type="button" id="lower"  value="По-малко">
+	<script>
+
+		const task13 = () => {
+			const heading = document.querySelector('h1');
+			let max = 1000, min = 1;
+
+			let rnd = Math.floor(Math.random()*(max - min + 1) + min);
+			heading.innerText = rnd;
+
+			document.querySelector('#higher').addEventListener('click', (e) => {
+				min = rnd + 1;
+				rnd = Math.floor(Math.random()*(max - min + 1) + min);
+				heading.innerText = rnd;
+			});
+
+			document.querySelector('#lower').addEventListener('click', (e) => {
+				max = rnd - 1;
+				rnd = Math.floor(Math.random()*(max - min + 1) + min);
+				heading.innerText = rnd;
+			});
+		}
+
+		task13();
+
+
+
+
+		const task1 = () => {
+			for(let i = 0; i <= 10; i++){
+				console.log(i);
+			}
+			
+		}
+
+		task1();
+
+		const task2 = () => {
+			let result = '';
+			for(let i = 10; i >= 0; i--){
+				result = result + i + ' ';
+			}
+			console.log(result);
+		}
+
+		task2();
+
+
+		const task3 = () => {
+			const word1 = prompt("Word1:");
+			const word2 = prompt("Word1:");
+
+			if(word1.length > word2.length){
+				console.log('Думата ' + word1 + ' е по-дълга');
+			} else if(word1.length < word2.length){
+				console.log(`Думата ${word2} e по-дълга`);
+			} else {
+				console.log("Думите са с еднаква дължина");
+			}
+		}
+
+		// task3();
+
+		const task4 = () => {
+			const word1 = prompt("Password:");
+			
+			if(word1.length < 8){
+				alert('Short password!')
+			} else if(word1.length >= 8 && word1.length <= 12){
+				alert('Acceptable!');
+			} else {
+				alert('Long Password!');
+			}
+		}
+
+		// task4();
+
+		const task5 = () => {
+			const price = 17.98;
+			const tickets = prompt('Tickets:');
+			let sum = price * tickets;
+			if(sum > 50){
+				console.log((sum * 0.9).toFixed(2));
+			} else {
+				console.log(sum.toFixed(2));
+			}
+
+			console.log(sum > 50 ? (sum * 0.9).toFixed(2) : sum.toFixed(2));
+		}
+
+		// task5();
+
+		const task6 = () => {
+			let num = prompt('Number:');
+
+			for (let i = 0; i < num.length; i++) {
+				// console.log(num[i]);
+			}
+
+			let temp = 0;
+			while(num > 0){
+				temp = num % 10;
+				num = parseInt(num / 10);
+				console.log(temp);
+			}
+		}
+
+		// task6();
+
+		const task7 = () => {
+			let num = prompt('Number');
+			for(let i = 1; i <= num; i = i * 2){
+				console.log(i);
+			}
+		}
+
+		// task7();
+
+		const task8 = () => {
+			let num = prompt('Numbers');
+			let sum = 0;
+			num = num.split(', ');
+			for (let i = 0; i < num.length; i++) {
+				sum = sum + parseInt(num[i]);
+			}
+			alert(sum);
+		}
+
+		// task8();
+
+		const task9 = () => {
+			let num = parseInt(prompt('Number'));
+			let arr = [1, 305, 3402, 586, -9, 876, 12, 10, 55, 8766];
+			if(arr.indexOf(num) == -1){
+				alert('Не се среща');
+			} else if(arr.indexOf(num) >= 0){
+				alert(`Позиция ${arr.indexOf(num)}`);
+			}
+		}
+
+		// task9();
+
+		const task10 = () => {
+			let num = parseInt(prompt('Number'));
+			let arr = [1, 305, 3402, 586, -9, 876, 12, 10, 55, 8766];
+			let newArr = [];
+			let secondArr = [];
+
+			for(let i = 0; i < arr.length; i++){
+				if(arr[i] > num) {
+					newArr.push(arr[i]);
+				}
+			}
+			console.log(newArr);
+
+			// secondArr = arr.filter(item => { return item > num; });
+			// console.log(secondArr);
+		}
+
+		// task10();
+
+		const task11 = () => {
+			let num = parseInt(prompt('Number'));
+			let arr = [1, 305, 3402, 586, -9, 876, 12, 10, 55, 8766];
+
+			for (let i = 0; i < num; i++) {
+				arr.pop();
+			}
+			console.log(arr);
+		}
+
+		// task11();
+
+		const task12 = () => {
+			let values = prompt('Height speedUp speedDown').split(' ');
+			let distance = parseInt(values[0]);
+			let speedUp = parseInt(values[1]);
+			let speedDown = parseInt(values[2]);
+			let days = 1;
+			let alreadyClimbed = speedUp;
+
+			while(alreadyClimbed < distance){
+				alreadyClimbed = alreadyClimbed - speedDown;
+				days++;
+				alreadyClimbed = alreadyClimbed + speedUp;
+			}
+
+			alert(days);
+
+		}
+
+		// task12();
+
+	</script>
+</body>
+</html>
